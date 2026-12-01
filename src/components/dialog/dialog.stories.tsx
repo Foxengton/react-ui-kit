@@ -7,7 +7,9 @@ import { InputField, InputNumberField } from '../field';
 import { Flex } from '../flex';
 import { Text } from '../text';
 
-import { Dialog, DialogActions, DialogBuilder, DialogContent, DialogHeader } from './dialog';
+import { ConfirmDialog } from './confirm-dialog';
+import { Dialog, DialogActions, DialogContent, DialogHeader } from './dialog';
+import { DialogBuilder } from './dialog-builder';
 import type { DialogVariants } from './dialog.variants';
 
 const SIZES: NonNullable<DialogVariants['size']>[] = ['xs', 'sm', 'md', 'lg', 'xl'];
@@ -126,6 +128,96 @@ export const Showcase: Story = {
             </DialogActions>
           </Dialog>
         )}
+      </Flex>
+    );
+  },
+};
+
+export const ConfirmDanger: StoryObj<typeof ConfirmDialog> = {
+  render: () => {
+    const [open, setOpen] = useState(false);
+
+    return (
+      <>
+        <Button variant="danger" onClick={() => setOpen(true)}>
+          Удалить ордер
+        </Button>
+
+        <ConfirmDialog
+          isOpen={open}
+          onClose={() => setOpen(false)}
+          header="Удалить выбранный ордер?"
+          confirmText="Удалить"
+          intent="danger"
+          onConfirm={() => {
+            console.log('Ордер удалён');
+          }}
+        >
+          Это действие нельзя отменить. Запись будет навсегда удалена из истории отслеживания.
+        </ConfirmDialog>
+      </>
+    );
+  },
+};
+
+export const ConfirmIntentsAndAsync: StoryObj<typeof ConfirmDialog> = {
+  render: () => {
+    const [activeIntent, setActiveIntent] = useState<'danger' | 'warning' | 'primary' | null>(null);
+    const [loading, setLoading] = useState(false);
+
+    const handleAsyncConfirm = async () => {
+      setLoading(true);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setLoading(false);
+    };
+
+    return (
+      <Flex align="center" gap={2} wrap>
+        <Button variant="danger" onClick={() => setActiveIntent('danger')}>
+          Danger (Удаление)
+        </Button>
+        <Button variant="warning" onClick={() => setActiveIntent('warning')}>
+          Warning (Сброс)
+        </Button>
+        <Button variant="primary" onClick={() => setActiveIntent('primary')}>
+          Primary (Подтверждение)
+        </Button>
+
+        <ConfirmDialog
+          isOpen={activeIntent === 'danger'}
+          onClose={() => setActiveIntent(null)}
+          header="Удалить аккаунт?"
+          confirmText="Удалить навсегда"
+          intent="danger"
+          loading={loading}
+          onConfirm={handleAsyncConfirm}
+        >
+          Все данные профиля, настройки и история операций будут безвозвратно стерты.
+        </ConfirmDialog>
+
+        <ConfirmDialog
+          isOpen={activeIntent === 'warning'}
+          onClose={() => setActiveIntent(null)}
+          header="Сбросить несохранённые изменения?"
+          confirmText="Сбросить"
+          intent="warning"
+          loading={loading}
+          onConfirm={handleAsyncConfirm}
+        >
+          Все внесённые правки в текущей форме будут потеряны и вернутся к исходным значениям.
+        </ConfirmDialog>
+
+        <ConfirmDialog
+          isOpen={activeIntent === 'primary'}
+          onClose={() => setActiveIntent(null)}
+          header="Опубликовать изменения?"
+          confirmText="Опубликовать"
+          intent="primary"
+          loading={loading}
+          onConfirm={handleAsyncConfirm}
+        >
+          Обновлённая конфигурация сразу станет доступна всем пользователям системы.
+        </ConfirmDialog>
       </Flex>
     );
   },

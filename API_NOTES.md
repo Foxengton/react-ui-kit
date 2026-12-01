@@ -19,6 +19,7 @@
 - **`FieldBuilder`:** используй для нестандартных контролов вместо ручной связки `Field` + `Label` + `ErrorMessage`. При передаче массива `errors` билдер **сам** пробрасывает состояние `invalid` в контекст вложенного контрола и рендерит список ошибок — дублировать `invalid` на контролах не нужно. Раскладка поля задаётся пропом `layout` (`"default" | "inline" | "checkbox"`).
 - **`DialogBuilder`:** используй для стандартных модалок вместо ручной композиции `Dialog` + `DialogHeader` + `DialogContent` + `DialogActions` — достаточно передать `header`, `children` и `actions`.
 - **`TableBuilder`:** предпочитай его для таблиц; он сам строит шапку из `columns`, пробрасывает `variant`/`stickyHeader` и отображает `emptyState` при пустом массиве `data`.
+- **`ConfirmDialog`:** готовый пресет поверх `DialogBuilder` для подтверждения действий (удаление, сброс, бан). Принимает `header`, `children` (текст или JSX), `onConfirm`, `confirmText`, `cancelText`, `intent` (`"danger" | "warning" | "primary"`, по умолчанию `"danger"`) и `loading`.
 
 ### 3. Контексты и особенности контролов
 
