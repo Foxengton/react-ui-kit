@@ -27,6 +27,7 @@
 - **`Checkbox` и `Switch`:** коллбэк `onChange` возвращает сразу `boolean` (а не `ChangeEvent`).
 - **`Combobox`:** параметр `query` в коллбэке `filter={(option, query) => ...}` **уже приведен к нижнему регистру** (`toLowerCase()`) внутри компонента.
 - **`Icon` / `IconButton` / `SidebarItem`:** принимают строковые имена иконок из **Heroicons v2** (`IconName`); для частых действий есть готовые пресеты (`AddIconButton`, `EditIconButton`, `RemoveIconButton`).
+- **`Progress`:** принимает `value` (автоматически ограничивается в пределах `0..max`, по умолчанию `max = 100`), опциональные `label`, `showValue`, `formatValue` и цветовой `intent` (`"accent" | "success" | "warning" | "danger" | "info"`).
 
 ### 4. Встроенные защитные классы и композиция
 
