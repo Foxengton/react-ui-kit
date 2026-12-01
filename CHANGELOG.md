@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/Foxengton/react-ui-kit/compare/v1.0.2...v1.1.0) (2026-12-01)
+
+### Features
+
+* add confirm dialog component ([e0f2895](https://github.com/Foxengton/react-ui-kit/commit/e0f28954144d28bb68e11224c226d8d6f9031e2a))
+* add progress component ([6ae0076](https://github.com/Foxengton/react-ui-kit/commit/6ae007633ddae5d5bec6ad44abe8e2de2962ccd2))
+
 ## [1.0.2](https://github.com/Foxengton/react-ui-kit/compare/v1.0.1...v1.0.2) (2026-12-01)
 
 ### Bug Fixes
