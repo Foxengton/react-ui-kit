@@ -3,7 +3,7 @@
   "version": "1.0.1",
   "repository": {
     "type": "git",
-    "url": "https://github.com/foxengton/foxengton-ui-kit.git"
+    "url": "https://github.com/Foxengton/react-ui-kit.git"
   },
   "publishConfig": {
     "access": "public",
@@ -12,9 +12,11 @@
   "packageManager": "pnpm@11.9.0",
   "description": "Shared UI components for React/Next.js",
   "type": "module",
+  "license": "MIT",
   "files": [
     "dist",
-    "PACKAGE_CONTEXT.md"
+    "PACKAGE_CONTEXT.md",
+    "README.md"
   ],
   "sideEffects": [
     "**/*.css"
