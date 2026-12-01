@@ -46,7 +46,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/foxengton/foxengton-storybook
+          images: ghcr.io/foxengton/react-ui-kit-storybook
           tags: |
             type=raw,value=latest
             type=sha,format=short
