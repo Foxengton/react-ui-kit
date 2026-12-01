@@ -13,6 +13,7 @@
   "description": "Shared UI components for React/Next.js",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://ui-kit.jtonic.ru",
   "files": [
     "dist",
     "PACKAGE_CONTEXT.md",

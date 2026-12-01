@@ -1,10 +1,14 @@
 # @foxengton/ui-kit
 
-[![npm version](https://img.shields.io/npm/v/@foxengton/ui-kit.svg)](https://www.npmjs.com/package/@foxengton/ui-kit)
-[![Build & Release](https://github.com/Foxengton/react-ui-kit/actions/workflows/publish.yml/badge.svg)](https://github.com/Foxengton/react-ui-kit/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![npm version](https://img.shields.io/npm/v/@foxengton/ui-kit?color=ef4f07&label=npm)](https://www.npmjs.com/package/@foxengton/ui-kit)
+[![Storybook](https://img.shields.io/badge/Storybook-ui--kit.jtonic.ru-ff4785?logo=storybook&logoColor=white)](https://ui-kit.jtonic.ru)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Foxengton/react-ui-kit/blob/main/LICENSE)
 
-Компактная библиотека UI-компонентов для **React 19** и **Next.js 15+** с плотной компоновкой (dense layout), построенная на базе **Tailwind CSS v4**, **Headless UI** и **tailwind-variants**.
+Библиотека переиспользуемых UI-компонентов для React 19 и Next.js 15+, построенная на Tailwind CSS v4, Headless UI и `tailwind-variants` в плотной компоновке (dense layout).
+
+- **Живая документация и песочница (Storybook):** https://ui-kit.jtonic.ru
+- **Пакет в npm:** https://www.npmjs.com/package/@foxengton/ui-kit
+- **Исходный код:** https://github.com/Foxengton/react-ui-kit
 
 ## Особенности
 
