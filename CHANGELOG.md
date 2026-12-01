@@ -1,3 +1,13 @@
+# [2.0.0](https://github.com/Foxengton/react-ui-kit/compare/v1.1.0...v2.0.0) (2026-12-01)
+
+### Features
+
+* release 2.0.0 ([b53e9c3](https://github.com/Foxengton/react-ui-kit/commit/b53e9c3dab0aed6655478d8b5dcbb0d9c5c75dfb))
+
+### BREAKING CHANGES
+
+* major update to version 2.0.0
+
 # [1.1.0](https://github.com/Foxengton/react-ui-kit/compare/v1.0.2...v1.1.0) (2026-12-01)
 
 ### Features
