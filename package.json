@@ -66,6 +66,8 @@
   "devDependencies": {
     "@chromatic-com/storybook": "latest",
     "@eslint/js": "^10.0.1",
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/git": "^11.0.1",
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
     "@storybook/addon-vitest": "^10.6.7",
@@ -90,6 +92,7 @@
     "prettier": "^3.9.6",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sass": "^1.101.0",
+    "semantic-release": "^26.0.1",
     "storybook": "^10.6.7",
     "tailwindcss": "^4.3.3",
     "tsup": "^8.5.1",
