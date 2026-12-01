@@ -1,0 +1,25 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@theme",
+      "description": "Define theme values in Tailwind CSS v4"
+    },
+    {
+      "name": "@layer",
+      "description": "Define layer for Tailwind styles"
+    },
+    {
+      "name": "@utility",
+      "description": "Define custom utility class in Tailwind CSS v4"
+    },
+    {
+      "name": "@plugin",
+      "description": "Register a plugin in Tailwind CSS v4"
+    },
+    {
+      "name": "@apply",
+      "description": "Apply Tailwind utility classes"
+    }
+  ]
+}

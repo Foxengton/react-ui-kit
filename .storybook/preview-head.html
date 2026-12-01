@@ -1,0 +1,23 @@
+<style>
+  /* 1. Расширяем полотно страницы документации (Docs) с 1000px до 1600px (или 95%) */
+  .sbdocs-content {
+    max-width: 1600px !important;
+    width: 100% !important;
+  }
+
+  /* 2. Убираем лишние боковые поля вокруг контейнера Docs */
+  .sbdocs-wrapper {
+    padding: 1.5rem 2rem !important;
+  }
+
+  /* 3. Растягиваем внутренний блок превью истории на всю ширину */
+  .docs-story > div:first-child {
+    padding: 0 !important;
+  }
+
+  /* 4. В обычном режиме истории (Canvas) убираем отступы у root */
+  #storybook-root {
+    width: 100%;
+    min-height: 100vh;
+  }
+</style>

@@ -1,0 +1,49 @@
+## Важные соглашения и поведение (для AI)
+
+### 1. Общие правила и пропсы
+
+- **Нативные HTML-атрибуты:** в сигнатурах ниже опущены стандартные DOM-атрибуты (`id`, `onClick`, `onBlur`, `type`, `placeholder`, `aria-*`, `data-*`, `disabled` и т.д.), но все компоненты пробрасывают их на целевой элемент (`...props`).
+- **Полиморфизм (`as`):** компоненты с пропом `as` (`Button`, `Flex`, `Grid`, `Container`, `Text`, `TabsContent`) принимают пропсы переданного тега или компонента (например, `href` при `as="a"`).
+- **Стилизация и плотность:** кит построен на `tailwind-variants` в плотной компоновке (dense layout). Для точечных отступов и размеров передавай `className`; сами функции `*Styles` можно вызывать напрямую только для стилизации кастомных оберток.
+- **Дефолтные значения:** значение после `=` в описании пропса (например, `variant?: "default" | "dark" = 'default'`) указывает его значение по умолчанию — передавать его явно не нужно, если требуется стандартное поведение.
+- **Контейнеры и заголовки:**
+  - Базовая максимальная ширина страницы в `Container` — `2xl`.
+  - В `SectionHeader` и общих лейаутах **не используй `variant="h1"` по умолчанию** (`h1` задается явно только для главного заголовка конкретной страницы).
+
+### 2. Билдеры и готовые `*Field`-обёртки (предпочтительный способ сборки)
+
+- **`*Field` обёртки (`InputField`, `InputNumberField`, `TextareaField`, `CheckboxField`, `SwitchField`, `ListboxField`, `ComboboxField`):** предпочитай их вместо ручной связки `<FieldBuilder><Control /></FieldBuilder>`. Они объединяют пропсы `FieldBuilder` и базового контрола, автоматически дописывают `*` в `placeholder` при `required` без `label`, а для `CheckboxField` и `SwitchField` по умолчанию ставят `layout="checkbox"`.
+- **`FieldBuilder`:** используй для нестандартных контролов вместо ручной связки `Field` + `Label` + `ErrorMessage`. При передаче массива `errors` билдер **сам** пробрасывает состояние `invalid` в контекст вложенного контрола и рендерит список ошибок — дублировать `invalid` на контролах не нужно. Раскладка поля задаётся пропом `layout` (`"default" | "inline" | "checkbox"`).
+- **`DialogBuilder`:** используй для стандартных модалок вместо ручной композиции `Dialog` + `DialogHeader` + `DialogContent` + `DialogActions` — достаточно передать `header`, `children` и `actions`.
+- **`TableBuilder`:** предпочитай его для таблиц; он сам строит шапку из `columns`, пробрасывает `variant`/`stickyHeader` и отображает `emptyState` при пустом массиве `data`.
+
+### 3. Контексты и особенности контролов
+
+- **`Form` и `Field` (Контексты):** все контролы внутри `Form` или `Field` автоматически наследуют `disabled`, `invalid`, `required` и цветовой `variant` (`"default" | "dark"`) из контекста — достаточно задать `variant="dark"` на корневом `<Form>`, чтобы не дублировать его на каждом вложенном поле.
+- **`Input` / `InputNumber` / `Textarea`:** помимо стандартного `onChange` поддерживают удобный коллбэк `onChangeValue` (возвращает сразу `string` или `number`).
+- **`Checkbox` и `Switch`:** коллбэк `onChange` возвращает сразу `boolean` (а не `ChangeEvent`).
+- **`Combobox`:** параметр `query` в коллбэке `filter={(option, query) => ...}` **уже приведен к нижнему регистру** (`toLowerCase()`) внутри компонента.
+- **`Icon` / `IconButton` / `SidebarItem`:** принимают строковые имена иконок из **Heroicons v2** (`IconName`); для частых действий есть готовые пресеты (`AddIconButton`, `EditIconButton`, `RemoveIconButton`).
+
+### 4. Встроенные защитные классы и композиция
+
+- **Защита от распирания (`min-w-0`):** лейаут-компоненты (`Flex`, `Grid`, `GridItem`, `CardBody`) уже содержат `min-w-0` в базовых стилях — добавлять этот класс вручную для защиты от переполнения или работы `truncate` не нужно.
+- **Кнопки в рядах и формах:** `Button`, `IconButton` и их пресеты по умолчанию имеют `shrink-0` и `type="button"` (безопасны внутри `<Form>`; для отправки формы явно передавай `type="submit"`).
+- **`ButtonGroup`:** автоматически передает `size` и `variant` во вложенные `Button` и `IconButton` через `ButtonGroupContext`.
+- **`Menu`:** компонент `MenuLabel` **обязан находиться строго внутри `MenuSection`** — использование `MenuLabel` напрямую внутри `MenuList` вызывает runtime-ошибку Headless UI.
+- **`Accordion`:** принимает все стандартные пропсы `div` (включая `className`). Дополнительные кнопки и бейджи размещай в `AccordionHeader` на одном уровне с `AccordionButton`, а не внутрь самой кнопки.
+
+### 6. Семантические токены темы (Tailwind v4 `@theme inline`)
+
+При точечной стилизации кастомных обёрток запрещено использовать сырые палитры (`zinc-*`, `slate-*`, `gray-*`, `sky-*`, `amber-*`). В проекте включена строго целевая генерация утилит — используй только существующие токены в их области применения:
+
+- **Только текст (`text-*`):**
+  - Тема: `text-theme-primary`, `text-theme-muted`, `text-theme-accent`, `text-theme-on-accent`
+  - Статусы: `text-intent-danger`, `text-intent-warning`, `text-intent-success`, `text-intent-info`
+- **Только фон (`bg-*`):**
+  - Поверхности: `bg-theme-sunken`, `bg-theme-base`, `bg-theme-raised`
+  - Акценты и состояния: `bg-theme-accent`, `bg-theme-accent-hover`, `bg-theme-on-accent`, `bg-shade-hover`, `bg-shade-active`
+  - Статусы: `bg-intent-danger`, `bg-intent-warning`, `bg-intent-success`, `bg-intent-info`
+- **Только границы (`border-*`):**
+  - Тема: `border-theme-base`, `border-theme-accent`
+  - Статусы: `border-intent-danger`, `border-intent-warning`, `border-intent-success`, `border-intent-info`

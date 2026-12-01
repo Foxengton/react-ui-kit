@@ -1,0 +1,25 @@
+# Зависимости и менеджеры пакетов
+node_modules
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Сборки и кэши
+.next
+out
+build
+dist
+storybook-static
+.turbo
+.cache
+.eslintcache
+coverage
+
+# Автогенерируемые и системные файлы
+next-env.d.ts
+*.tsbuildinfo
+*.min.js
+*.min.css
+
+# Папки со скриптами / генераторами (если нужно)
+scripts

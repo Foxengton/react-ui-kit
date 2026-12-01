@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+@import './font-century-gothic.css';
+@import './theme.css';
+@import './utilities.css';
+
+@source '../**/*.{js,jsx,ts,tsx,mjs}';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *:not([data-theme=light], [data-theme=light] *)));
+
+/* Theme */
+:root,
+[data-theme='light'] {
+  font-family: 'Century Gothic', 'Courier New', Courier, monospace;
+
+  /* 1. Базовые значения (меняются от темы) */
+  --surface-sunken: var(--color-neutral-200);
+  --surface-base: var(--color-neutral-100);
+  --surface-raised: var(--color-neutral-50);
+
+  --ink-primary: var(--color-neutral-950);
+  --ink-muted: var(--color-neutral-700);
+  --ink-accent: var(--color-accent-700);
+  --ink-on-accent: var(--color-accent-50);
+
+  --line-base: var(--color-neutral-300);
+
+  --accent-fill: var(--color-accent-600);
+  --accent-fill-hover: var(--color-accent-700);
+
+  /* Интерактивный шейдинг (State Layers) */
+  --shade-hover: rgb(0 0 0 / 0.05);
+  --shade-active: rgb(0 0 0 / 0.1);
+
+  /* Статусы (текст + непрозрачный фон + граница) */
+  --status-danger: var(--color-rose-800);
+  --status-danger-bg: color-mix(in srgb, var(--color-rose-500) 25%, var(--surface-base));
+  --status-danger-border: color-mix(in srgb, var(--color-rose-600) 50%, var(--surface-base));
+
+  --status-warning: var(--color-orange-800);
+  --status-warning-bg: color-mix(in srgb, var(--color-orange-500) 25%, var(--surface-base));
+  --status-warning-border: color-mix(in srgb, var(--color-orange-600) 50%, var(--surface-base));
+
+  --status-success: var(--color-lime-800);
+  --status-success-bg: color-mix(in srgb, var(--color-lime-500) 25%, var(--surface-base));
+  --status-success-border: color-mix(in srgb, var(--color-lime-600) 50%, var(--surface-base));
+
+  --status-info: var(--color-sky-800);
+  --status-info-bg: color-mix(in srgb, var(--color-sky-500) 25%, var(--surface-base));
+  --status-info-border: color-mix(in srgb, var(--color-sky-600) 50%, var(--surface-base));
+}
+
+[data-theme='dark'] {
+  --surface-sunken: var(--color-neutral-950);
+  --surface-base: var(--color-neutral-900);
+  --surface-raised: var(--color-neutral-800);
+
+  --ink-primary: var(--color-neutral-50);
+  --ink-muted: var(--color-neutral-300);
+  --ink-accent: var(--color-accent-400);
+  --ink-on-accent: var(--color-accent-50);
+
+  --line-base: var(--color-neutral-700);
+
+  --accent-fill: var(--color-accent-500);
+  --accent-fill-hover: var(--color-accent-600);
+
+  /* Интерактивный шейдинг для тёмной темы */
+  --shade-hover: rgb(255 255 255 / 0.06);
+  --shade-active: rgb(255 255 255 / 0.12);
+
+  /* Статусы в тёмной теме */
+  --status-danger: var(--color-rose-200);
+  --status-danger-bg: color-mix(in srgb, var(--color-rose-500) 25%, var(--surface-base));
+  --status-danger-border: color-mix(in srgb, var(--color-rose-400) 50%, var(--surface-base));
+
+  --status-warning: var(--color-orange-200);
+  --status-warning-bg: color-mix(in srgb, var(--color-orange-500) 25%, var(--surface-base));
+  --status-warning-border: color-mix(in srgb, var(--color-orange-400) 50%, var(--surface-base));
+
+  --status-success: var(--color-lime-200);
+  --status-success-bg: color-mix(in srgb, var(--color-lime-500) 25%, var(--surface-base));
+  --status-success-border: color-mix(in srgb, var(--color-lime-400) 50%, var(--surface-base));
+
+  --status-info: var(--color-sky-200);
+  --status-info-bg: color-mix(in srgb, var(--color-sky-500) 25%, var(--surface-base));
+  --status-info-border: color-mix(in srgb, var(--color-sky-400) 50%, var(--surface-base));
+}
+
+/* 2. Строго целевая генерация утилит в Tailwind v4 */
+@theme inline {
+  /* ТОЛЬКО текст (text-*) */
+  --text-color-theme-primary: var(--ink-primary);
+  --text-color-theme-muted: var(--ink-muted);
+  --text-color-theme-accent: var(--ink-accent);
+  --text-color-theme-on-accent: var(--ink-on-accent);
+
+  --text-color-intent-danger: var(--status-danger);
+  --text-color-intent-warning: var(--status-warning);
+  --text-color-intent-success: var(--status-success);
+  --text-color-intent-info: var(--status-info);
+
+  /* ТОЛЬКО фон (bg-*) */
+  --background-color-theme-sunken: var(--surface-sunken);
+  --background-color-theme-base: var(--surface-base);
+  --background-color-theme-raised: var(--surface-raised);
+  --background-color-theme-accent: var(--accent-fill);
+  --background-color-theme-accent-hover: var(--accent-fill-hover);
+  --background-color-theme-on-accent: var(--ink-on-accent);
+
+  --background-color-shade-hover: var(--shade-hover);
+  --background-color-shade-active: var(--shade-active);
+
+  --background-color-intent-danger: var(--status-danger-bg);
+  --background-color-intent-warning: var(--status-warning-bg);
+  --background-color-intent-success: var(--status-success-bg);
+  --background-color-intent-info: var(--status-info-bg);
+
+  /* ТОЛЬКО границы (border-*) */
+  --border-color-theme-base: var(--line-base);
+  --border-color-theme-accent: var(--accent-fill);
+
+  --border-color-intent-danger: var(--status-danger-border);
+  --border-color-intent-warning: var(--status-warning-border);
+  --border-color-intent-success: var(--status-success-border);
+  --border-color-intent-info: var(--status-info-border);
+
+  --shadow-button: 0 4px 10px 0 rgb(0 0 0 / 0.4);
+  --inset-shadow-button: inset 0 4px 4px 0 rgb(0 0 0 / 0.25);
+  --default-transition-duration: 300ms;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--line-base);
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+}
+
+@layer base {
+  /* 1. Базовая настройка для всех скроллируемых элементов (Firefox + современные стандарты) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-base) transparent;
+  }
+
+  /* 2. Тонкий скроллбар для Chromium (Opera, Chrome, Edge) и Safari */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Дорожка скролла (прозрачная, чтобы не создавать лишних полос в таблицах и Drawer) */
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Ползунок */
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--line-base);
+    border-radius: 9999px;
+    transition: background-color 300ms ease;
+  }
+
+  /* Подсветка ползунка при наведении */
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ink-muted);
+  }
+
+  /* Подсветка ползунка при захвате и перетаскивании */
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--accent-fill);
+  }
+
+  /* Уголок на пересечении вертикального и горизонтального скроллов */
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}

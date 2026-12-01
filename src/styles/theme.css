@@ -1,0 +1,25 @@
+@theme {
+  --color-neutral-50: #f5f6f9;
+  --color-neutral-100: #e9eaf1;
+  --color-neutral-200: #d6d9e5;
+  --color-neutral-300: #b9bdd4;
+  --color-neutral-400: #9ba0c0;
+  --color-neutral-500: #8386af;
+  --color-neutral-600: #6f709f;
+  --color-neutral-700: #656490;
+  --color-neutral-800: #565577;
+  --color-neutral-900: #484861;
+  --color-neutral-950: #2f2e3d;
+
+  --color-accent-50: #fff6ed;
+  --color-accent-100: #ffecd4;
+  --color-accent-200: #ffd4a8;
+  --color-accent-300: #ffb671;
+  --color-accent-400: #ff8c38;
+  --color-accent-500: #fe6b11;
+  --color-accent-600: #ef4f07;
+  --color-accent-700: #c63908;
+  --color-accent-800: #9d2f0f;
+  --color-accent-900: #7e2910;
+  --color-accent-950: #441106;
+}

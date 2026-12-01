@@ -1,0 +1,13 @@
+{
+  "css.customData": [".vscode/tailwind.json"],
+  "files.associations": {
+    "*.css": "tailwindcss",
+    "*.scss": "tailwindcss"
+  },
+  "editor.quickSuggestions": {
+    "strings": "on"
+  },
+  "tailwindCSS.classFunctions": ["clsx", "tv"],
+  "tailwindCSS.classAttributes": ["className", ".*Styles"],
+  "tailwindCSS.experimental.configFile": "src/styles/globals.css"
+}

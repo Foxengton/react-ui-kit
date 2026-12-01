@@ -1,0 +1,83 @@
+.cat-spinner {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.cat-spinner:active > * {
+  animation-play-state: running;
+}
+
+.cat-spinner__body,
+.cat-spinner__tail,
+.cat-spinner__head {
+  position: absolute;
+  inset: 0;
+  animation: cat-rotating 2.79s cubic-bezier(0.65, 0.54, 0.12, 0.93) infinite;
+}
+
+.cat-spinner__body::before,
+.cat-spinner__tail::before,
+.cat-spinner__head::before {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background-size: 200%;
+  background-repeat: no-repeat;
+  background-image: url('../../assets/spinner.png');
+}
+
+/* Голова всегда сверху по z-index, чтобы тело не наезжало на мордочку */
+.cat-spinner__head {
+  z-index: 3;
+}
+
+.cat-spinner__head::before {
+  top: 0;
+  right: 0;
+  background-position: 100% 0%;
+  transform-origin: 0% 100%;
+  transform: rotate(90deg);
+}
+
+/* Средние сегменты тела (растягиваются следом за головой) */
+.cat-spinner__body {
+  z-index: 2;
+  animation-delay: 0.08s;
+}
+
+.cat-spinner__body:nth-of-type(2) {
+  z-index: 1;
+  animation-delay: 0.16s;
+}
+
+.cat-spinner__body::before {
+  right: 0;
+  bottom: 0;
+  background-position: 100% 100%;
+  transform-origin: 0% 0%;
+}
+
+/* Хвост замыкает растяжение */
+.cat-spinner__tail {
+  z-index: 0;
+  animation-delay: 0.22s;
+}
+
+.cat-spinner__tail::before {
+  left: 0;
+  bottom: 0;
+  background-position: 0% 100%;
+  transform-origin: 100% 0%;
+  transform: rotate(-30deg);
+}
+
+@keyframes cat-rotating {
+  from {
+    transform: rotate(720deg);
+  }
+  to {
+    transform: none;
+  }
+}
