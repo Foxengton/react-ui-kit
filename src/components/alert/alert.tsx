@@ -37,14 +37,7 @@ export const Alert = ({ children, title, intent = 'info', variant, onClose, clas
       </div>
 
       {onClose && (
-        <IconButton
-          icon="XMarkIcon"
-          size="sm"
-          variant="warning"
-          onClick={onClose}
-          aria-label="Закрыть уведомление"
-          className={styles.closeButton()}
-        />
+        <IconButton icon="XMarkIcon" size="sm" variant="ghost" onClick={onClose} aria-label="Закрыть уведомление" className={styles.closeButton()} />
       )}
     </div>
   );

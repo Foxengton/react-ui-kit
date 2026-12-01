@@ -2,4 +2,4 @@
 
 ### Bug Fixes
 
-* add flavor ([4f77155](https://github.com/Foxengton/react-ui-kit/commit/4f77155aa972d1974058d88287ce9054777cbc07))
+- add flavor ([4f77155](https://github.com/Foxengton/react-ui-kit/commit/4f77155aa972d1974058d88287ce9054777cbc07))

@@ -44,6 +44,7 @@ export const Flex = <TAs extends ElementType = 'div'>({
   as,
   direction,
   align,
+  justify,
   gap,
   wrap,
   fullWidth,
@@ -58,6 +59,7 @@ export const Flex = <TAs extends ElementType = 'div'>({
       className={flexStyles({
         direction,
         align,
+        justify,
         gap,
         wrap,
         fullWidth,

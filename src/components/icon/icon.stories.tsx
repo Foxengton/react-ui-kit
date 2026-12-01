@@ -64,10 +64,10 @@ export const Showcase: Story = {
           Размеры (sm / md / lg) и режимы Solid vs Outline
         </Text>
 
-        <Flex align="center" gap={6} wrap>
+        <Flex align="center" justify="center" gap={6} wrap>
           {SIZES.map(size => (
             <Flex key={size} direction="col" align="center" gap={1}>
-              <Flex align="center">
+              <Flex align="center" justify="center">
                 <Icon icon="Cog6ToothIcon" size={size} />
                 <Icon icon="Cog6ToothIcon" size={size} outline />
               </Flex>
@@ -92,9 +92,9 @@ export const Showcase: Story = {
           Семантические оттенки (intent)
         </Text>
 
-        <Flex align="center" gap={4} wrap>
+        <Flex align="center" justify="center" gap={4} wrap>
           {INTENTS.map(intent => (
-            <Flex key={intent} direction="col" align="center" gap={1}>
+            <Flex key={intent} direction="col" align="center" justify="center" gap={1}>
               <Icon icon="CheckCircleIcon" size="md" intent={intent} />
               <Text variant="caption" mono>
                 {intent}
@@ -110,9 +110,9 @@ export const Showcase: Story = {
           Примеры иконок из библиотеки
         </Text>
 
-        <Flex align="center" gap={3} wrap>
+        <Flex align="center" justify="center" gap={2} wrap>
           {SAMPLE_ICONS.map(name => (
-            <Flex key={name} align="center" gap={1} className="bg-theme-raised rounded-sm border px-2 py-1">
+            <Flex key={name} align="center" justify="center" gap={1} className="bg-theme-raised rounded-sm border px-2 py-1">
               <Icon icon={name} size="sm" />
               <Text variant="caption" mono>
                 {name}

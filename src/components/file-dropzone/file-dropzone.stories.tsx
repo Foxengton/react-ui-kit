@@ -51,7 +51,7 @@ export const Showcase: Story = {
       <Flex direction="col" gap={4}>
         {/* Блок 1: Интерактивный выбор / Drag & Drop и варианты поверхностей */}
         <Card>
-          <Flex align="center-between" className="mb-2">
+          <Flex align="center" justify="between" className="mb-2">
             <Text variant="caption" intent="muted" className="font-semibold uppercase">
               Интерактивный выбор файла и варианты поверхностей (default vs dark)
             </Text>

@@ -73,7 +73,7 @@ export const Showcase: Story = {
           Варианты раскладки (variant: default / inline)
         </Text>
 
-        <Flex direction="col" gap={3}>
+        <Flex direction="col" gap={2}>
           <InputField layout="inline" label="Фильтр по тегу:" size="sm" placeholder="Введите тег..." />
         </Flex>
       </Card>

@@ -55,7 +55,7 @@ export const Showcase: Story = {
             Размеры (sm → lg), варианты поверхностей и состояния
           </Text>
 
-          <Flex align="center" gap={4} wrap>
+          <Flex align="center" justify="center" gap={4} wrap>
             {(['sm', 'md', 'lg'] as const).map(s => (
               <Flex key={s} direction="col" align="center" gap={1}>
                 <Checkbox size={s} defaultChecked />

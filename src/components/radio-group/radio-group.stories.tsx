@@ -89,7 +89,7 @@ export const Showcase: Story = {
               )}
             </RadioGroup>
 
-            <Flex direction="col" gap={3}>
+            <Flex direction="col" gap={2}>
               <Text variant="caption">Горизонтальный выбор периода:</Text>
               <RadioGroup orientation="horizontal" variant="dark" value={period} onChange={setPeriod}>
                 <RadioOption value="24h">24 часа</RadioOption>

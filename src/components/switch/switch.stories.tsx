@@ -94,7 +94,7 @@ export const Showcase: Story = {
             В составе FieldBuilder (inline и inline-reverse)
           </Text>
 
-          <Flex direction="col" gap={3}>
+          <Flex direction="col" gap={2}>
             <SwitchField label="Автосинхронизация цен каждые 5 минут" checked={autoSync} onChange={setAutoSync} />
             <SwitchField layout="inline" label="Компактный режим таблицы:" size="sm" checked={compactMode} onChange={setCompactMode} />
             <SwitchField label="Подтвердить правила обмена" errors={['Необходимо активировать переключатель']} defaultChecked={false} />

@@ -65,7 +65,7 @@ export const Showcase: Story = {
 
         <Flex direction="col">
           {VARIANTS.map(v => (
-            <Flex key={v} align="baseline-between" gap={4} className="border-theme-base/50 border-b pb-1 last:border-none">
+            <Flex key={v} align="baseline" justify="between" gap={4} className="border-theme-base/50 border-b pb-1 last:border-none">
               <Text variant={v} truncate>
                 Вариант текста ({v})
               </Text>

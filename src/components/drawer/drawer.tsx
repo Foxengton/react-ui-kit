@@ -47,7 +47,7 @@ export function DrawerHeader({ title, hideCloseButton = false, children, classNa
 
   return (
     <div className={styles.header({ className })} {...props}>
-      <Flex align="center-start" className="min-w-0 flex-1">
+      <Flex align="center" justify="center" className="min-w-0 flex-1">
         {title && (
           <Text as={DialogTitle} variant="h4" truncate>
             {title}

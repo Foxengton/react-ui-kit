@@ -18,6 +18,7 @@ export interface SectionHeaderProps extends Omit<ComponentPropsWithoutRef<'div'>
   /** Добавить тонкую разделительную линию снизу */
   divider?: boolean;
   align?: FlexVariants['align'];
+  justify?: FlexVariants['justify'];
 }
 
 export const SectionHeader = ({
@@ -27,7 +28,8 @@ export const SectionHeader = ({
   avatar,
   titleVariant = 'h3',
   divider = false,
-  align = 'start-between',
+  align = 'start',
+  justify = 'between',
   className,
   ...props
 }: SectionHeaderProps) => {
@@ -35,11 +37,11 @@ export const SectionHeader = ({
   const isPrimitiveSubtitle = typeof subtitle === 'string' || typeof subtitle === 'number';
 
   return (
-    <Flex align={align} wrap fullWidth className={cn(divider && 'border-theme-base border-b pb-3', className)} {...props}>
-      <Flex align="center-start" className="min-w-0 flex-1">
+    <Flex align={align} justify={justify} wrap fullWidth className={cn(divider && 'border-theme-base border-b pb-3', className)} {...props}>
+      <Flex align="center" className="min-w-0 flex-1">
         {avatar && <div className="shrink-0">{avatar}</div>}
 
-        <Flex direction="col" className="min-w-0 flex-1">
+        <Flex direction="col" gap={1} className="min-w-0 flex-1">
           {isPrimitiveTitle ? (
             <Text variant={titleVariant} truncate>
               {title}
@@ -60,7 +62,7 @@ export const SectionHeader = ({
       </Flex>
 
       {actions && (
-        <Flex wrap align="center-start" className="shrink-0">
+        <Flex wrap align="center" className="shrink-0">
           {actions}
         </Flex>
       )}

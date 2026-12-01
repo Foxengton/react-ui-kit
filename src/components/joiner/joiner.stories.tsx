@@ -38,7 +38,7 @@ export const Playground: Story = {
   tags: ['!dev'],
   render: args => (
     <Card>
-      <Flex align="center" gap={1}>
+      <Flex align="center" justify="center" gap={1}>
         <Joiner {...args} />
       </Flex>
     </Card>
@@ -75,9 +75,9 @@ export const Showcase: Story = {
             Кастомные JSX-разделители (иконки и Divider)
           </Text>
 
-          <Flex direction="col" gap={3}>
+          <Flex direction="col" gap={2}>
             {/* Хлебные крошки */}
-            <Flex align="center" gap={1}>
+            <Flex align="center" justify="center" gap={1}>
               <Joiner
                 separator={<Icon icon="ChevronRightIcon" size="sm" intent="muted" />}
                 items={[
@@ -95,7 +95,7 @@ export const Showcase: Story = {
             </Flex>
 
             {/* Бейджи с вертикальным разделителем */}
-            <Flex align="center" className="h-5">
+            <Flex align="center" justify="center" className="h-5">
               <Joiner
                 separator={<Divider orientation="vertical" />}
                 items={[

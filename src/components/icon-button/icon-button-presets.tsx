@@ -1,6 +1,6 @@
 import { ButtonProps } from '../button';
 
-import { IconButton, IconButtonProps } from '.';
+import { IconButton, IconButtonProps } from './icon-button';
 
 // 4. Готовые пресеты иконок для кнопок
 export type PresetIconProps = Omit<IconButtonProps, 'icon'>;

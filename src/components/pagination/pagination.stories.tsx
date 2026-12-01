@@ -72,7 +72,7 @@ export const Showcase: Story = {
             Размеры (sm vs md) и siblingsCount=2
           </Text>
 
-          <Flex direction="col" align="start" gap={3}>
+          <Flex direction="col" align="start" gap={2}>
             <Flex direction="col" align="start" gap={1}>
               <Text variant="caption" mono>
                 size=&quot;sm&quot; (28px — для компактных таблиц)

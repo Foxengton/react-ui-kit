@@ -1,37 +1,34 @@
 import { tv, type VariantProps } from 'tailwind-variants';
 
 export const layoutGapMap = {
-  0: 'gap-0',
-  1: 'gap-1', // 4px
-  1.5: 'gap-1.5', // 6px
-  2: 'gap-2', // 8px
-  3: 'gap-3', // 12px
-  4: 'gap-4', // 16px
-  5: 'gap-5', // 20px
-  6: 'gap-6', // 24px
+  0: 'gap-0', // 0px  — вплотную (приклеенные элементы, сплит-блоки)
+  1: 'gap-1', // 4px  — тесная группа (иконка + текст, бейджи, теги)
+  2: 'gap-2', // 8px  — базовый дефолт (элементы в строке, поля формы)
+  4: 'gap-4', // 16px — разделение логических блоков внутри карточки/секции
+  6: 'gap-6', // 24px — крупные секции страницы
 } as const;
 
 export const layoutAlignMap = {
-  start: 'items-start justify-start',
-  center: 'items-center justify-center',
-  end: 'items-end justify-end',
-  stretch: 'items-stretch justify-stretch',
-  'center-start': 'items-center justify-start',
-  'center-between': 'items-center justify-between',
-  'center-end': 'items-center justify-end',
-  'start-stretch': 'items-start justify-stretch',
-  'start-between': 'items-start justify-between',
-  'start-start': 'items-start justify-start',
-  'baseline-between': 'items-baseline justify-between',
-  'baseline-center': 'items-baseline justify-center',
-  'baseline-start': 'items-baseline justify-start',
-  'end-start': 'items-end justify-start',
-  'start-center': 'items-start justify-center',
+  start: 'items-start',
+  center: 'items-center',
+  end: 'items-end',
+  stretch: 'items-stretch',
+  baseline: 'items-baseline',
+} as const;
+
+export const layoutJustifyMap = {
+  start: 'justify-start',
+  center: 'justify-center',
+  end: 'justify-end',
+  between: 'justify-between',
+  around: 'justify-around',
+  evenly: 'justify-evenly',
 } as const;
 
 export const layoutVariants = tv({
   variants: {
     align: layoutAlignMap,
+    justify: layoutJustifyMap,
     gap: layoutGapMap,
   },
 });

@@ -32,7 +32,12 @@ type Story = StoryObj<typeof Divider>;
 export const Playground: Story = {
   tags: ['!dev'],
   render: args => (
-    <Flex direction={args.orientation === 'vertical' ? 'row' : 'col'} align="center" className={args.orientation === 'vertical' ? 'h-16' : 'w-full'}>
+    <Flex
+      direction={args.orientation === 'vertical' ? 'row' : 'col'}
+      align="center"
+      justify="center"
+      className={args.orientation === 'vertical' ? 'h-16' : 'w-full'}
+    >
       <Text variant="caption">Элемент А</Text>
       <Divider {...args} />
       <Text variant="caption">Элемент Б</Text>
@@ -72,7 +77,7 @@ export const Showcase: Story = {
           Вертикальный разделитель в панели инструментов
         </Text>
 
-        <Flex align="center" className="bg-theme-raised rounded-sm border px-2 py-1.5">
+        <Flex align="center" justify="center" className="bg-theme-raised rounded-sm border px-2 py-1.5">
           <IconButton icon="PlusIcon" size="sm" title="Добавить" />
           <IconButton icon="PencilIcon" size="sm" title="Редактировать" />
           <Divider orientation="vertical" spacing="sm" />

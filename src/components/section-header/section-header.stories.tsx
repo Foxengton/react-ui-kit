@@ -88,7 +88,7 @@ export const Showcase: Story = {
 
         <SectionHeader
           avatar={
-            <Flex align="center" className="bg-theme-raised size-9 rounded-sm border">
+            <Flex align="center" justify="center" className="bg-theme-raised size-9 rounded-sm border">
               <Icon icon="CalculatorIcon" size="md" intent="accent" />
             </Flex>
           }

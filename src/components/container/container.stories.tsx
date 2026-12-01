@@ -69,9 +69,9 @@ export const Showcase: Story = {
           Локальные островки тем (prop: theme=&quot;dark&quot; / &quot;light&quot;)
         </Text>
 
-        <Flex direction="col" gap={3}>
+        <Flex direction="col" gap={2}>
           <Container theme="dark" maxWidth="md" className="bg-theme-sunken rounded-sm border p-3">
-            <Flex align="center-between">
+            <Flex align="center" justify="between">
               <div>
                 <Text variant="h5">Принудительный тёмный блок (theme=&quot;dark&quot;)</Text>
                 <Text variant="caption">Работает независимо от текущей темы страницы.</Text>
@@ -81,7 +81,7 @@ export const Showcase: Story = {
           </Container>
 
           <Container theme="light" maxWidth="md" className="bg-theme-sunken rounded-sm border p-3">
-            <Flex align="center-between">
+            <Flex align="center" justify="between">
               <div>
                 <Text variant="h5">Принудительный светлый блок (theme=&quot;light&quot;)</Text>
                 <Text variant="caption">Удобно для контрастных баннеров или карточек.</Text>

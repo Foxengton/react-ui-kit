@@ -10,7 +10,7 @@ import { Text } from '../text';
 import { LoadingOverlay, Spinner, type SpinnerVariant } from './spinner';
 import type { SpinnerVariants } from './spinner.variants';
 
-const VARIANTS: SpinnerVariant[] = ['fox', 'cat', 'ring'];
+const VARIANTS: SpinnerVariant[] = ['cat', 'ring'];
 const SIZES: NonNullable<SpinnerVariants['size']>[] = ['xs', 'sm', 'md', 'lg', 'xl'];
 
 const meta: Meta<typeof Spinner> = {
@@ -60,7 +60,7 @@ export const Showcase: Story = {
                 <Text variant="caption" mono>
                   variant: &quot;{variant}&quot;
                 </Text>
-                <Flex align="end-start" gap={4} wrap>
+                <Flex align="end" gap={4} wrap>
                   {SIZES.map(size => (
                     <Flex key={size} direction="col" align="center" gap={1}>
                       <Spinner variant={variant} size={size} />

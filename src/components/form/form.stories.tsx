@@ -35,11 +35,11 @@ export const Playground: Story = {
           e.preventDefault();
         }}
       >
-        <Flex direction="col" gap={3}>
+        <Flex direction="col" gap={2}>
           <InputField label="Название профиля" required placeholder="Введите имя..." />
           <SwitchField label="Автоматическая синхронизация" defaultChecked />
 
-          <Flex align="center-end">
+          <Flex align="center" justify="end">
             <Button type="submit" size="sm">
               Сохранить
             </Button>
@@ -58,7 +58,7 @@ export const Showcase: Story = {
     return (
       <Flex direction="col" gap={4}>
         <Card className="max-w-lg">
-          <Flex align="center-between">
+          <Flex align="center" justify="between">
             <Text variant="caption" intent="muted" className="font-semibold uppercase">
               Блокировка всей формы через &lt;Form disabled&gt;
             </Text>
@@ -72,11 +72,11 @@ export const Showcase: Story = {
               e.preventDefault();
             }}
           >
-            <Flex direction="col" gap={3}>
+            <Flex direction="col" gap={2}>
               <InputField label="Идентификатор персонажа" required defaultValue="Pilot_01" />
               <CheckboxField label="Учитывать налог станции" defaultChecked />
 
-              <Flex align="center-end">
+              <Flex align="center" justify="end">
                 <Button type="button" variant="secondary" size="sm">
                   Сбросить
                 </Button>

@@ -35,7 +35,7 @@ type Story = StoryObj<typeof Tooltip>;
 export const Playground: Story = {
   tags: ['!dev'],
   render: args => (
-    <Flex align="center" className="py-8">
+    <Flex align="center" justify="center" className="py-8">
       <Tooltip {...args}>
         <IconButton variant="secondary" icon="ArrowPathIcon" />
       </Tooltip>
@@ -53,7 +53,7 @@ export const Showcase: Story = {
           Позиционирование (side: top / bottom / left / right)
         </Text>
 
-        <Flex align="center" gap={4} wrap className="py-4">
+        <Flex align="center" justify="center" gap={4} wrap className="py-4">
           {(['top', 'bottom', 'left', 'right'] as const).map(side => (
             <Tooltip key={side} side={side} delay={0} content={`Подсказка со стороны ${side}`}>
               <Button variant="secondary" size="sm">
@@ -70,7 +70,7 @@ export const Showcase: Story = {
           На кнопках-иконках, бейджах и с кастомным JSX-контентом
         </Text>
 
-        <Flex align="center" gap={4} wrap>
+        <Flex align="center" justify="center" gap={4} wrap>
           <Tooltip content="Синхронизировать данные (Ctrl+R)">
             <IconButton variant="secondary" size="sm" icon="ArrowPathIcon" />
           </Tooltip>

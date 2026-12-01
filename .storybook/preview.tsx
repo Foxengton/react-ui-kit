@@ -16,10 +16,10 @@ const preview: Preview = {
     (Story, context) => {
       return (
         <Grid cols={2} gap={0}>
-          <Flex direction="col" data-theme="dark" align="center" className="bg-theme-sunken text-theme-primary overflow-auto p-4">
+          <Flex direction="col" data-theme="dark" align="center" justify="center" className="bg-theme-sunken text-theme-primary overflow-auto p-4">
             <Story />
           </Flex>
-          <Flex direction="col" data-theme="light" align="center" className="bg-theme-sunken text-theme-primary overflow-auto p-4">
+          <Flex direction="col" data-theme="light" align="center" justify="center" className="bg-theme-sunken text-theme-primary overflow-auto p-4">
             <Story />
           </Flex>
         </Grid>

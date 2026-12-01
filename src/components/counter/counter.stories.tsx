@@ -75,22 +75,22 @@ export const Showcase: Story = {
             Размеры (sm → lg), запрет ручного ввода (manualDisabled) и fullWidth
           </Text>
 
-          <Flex align="center" gap={4} wrap>
-            <Flex direction="col" align="center" gap={1}>
+          <Flex align="center" justify="center" gap={4} wrap>
+            <Flex direction="col" align="center" justify="center" gap={1}>
               <Counter size="sm" value={1} onChange={() => {}} />
               <Text variant="caption" mono>
                 sm
               </Text>
             </Flex>
 
-            <Flex direction="col" align="center" gap={1}>
+            <Flex direction="col" align="center" justify="center" gap={1}>
               <Counter size="md" value={2} onChange={() => {}} />
               <Text variant="caption" mono>
                 md
               </Text>
             </Flex>
 
-            <Flex direction="col" align="center" gap={1}>
+            <Flex direction="col" align="center" justify="center" gap={1}>
               <Counter size="lg" value={3} onChange={() => {}} />
               <Text variant="caption" mono>
                 lg

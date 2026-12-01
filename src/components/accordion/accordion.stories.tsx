@@ -60,7 +60,7 @@ export const Showcase: Story = {
             <Accordion variant="default" defaultOpen>
               <AccordionHeader>
                 <AccordionTitle>
-                  <Flex align="center">
+                  <Flex align="center" justify="center">
                     <Icon icon="FunnelIcon" size="sm" intent="accent" />
                     <span>Фильтры рыночных ордеров</span>
                     <Badge size="sm" intent="accent">
@@ -85,7 +85,7 @@ export const Showcase: Story = {
 
         {/* Блок 2: Управляемый режим (Развернуть / Свернуть все секции) */}
         <Card>
-          <Flex align="center-between">
+          <Flex align="center" justify="between">
             <Text variant="caption" intent="muted" className="font-semibold uppercase">
               Управляемый режим (open + onOpenChange)
             </Text>

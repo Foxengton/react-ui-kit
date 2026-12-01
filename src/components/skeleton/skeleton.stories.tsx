@@ -45,7 +45,7 @@ export const Showcase: Story = {
 
         <Grid cols={2}>
           <div className="bg-theme-raised rounded-sm border p-3">
-            <Flex align="center" gap={3} className="mb-3">
+            <Flex align="center" gap={2} className="mb-3">
               <Skeleton variant="dark" shape="circle" width={40} height={40} className="shrink-0" />
               <Flex direction="col" gap={1} className="flex-1">
                 <Skeleton variant="dark" shape="text" className="w-1/2" />

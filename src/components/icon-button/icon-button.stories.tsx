@@ -56,7 +56,7 @@ export const Showcase: Story = {
           Варианты / Disabled / Loading (Icon-Only)
         </Text>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           {VARIANTS.map(v => (
             <IconButton key={v} variant={v} icon="Cog6ToothIcon" title={`Variant: ${v}`} />
           ))}
@@ -71,7 +71,7 @@ export const Showcase: Story = {
           Размеры (sm → xl) и стиль иконки (Solid / Outline)
         </Text>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           {SIZES.map(s => (
             <Flex key={s} direction="col" align="center" gap={1}>
               <IconButton variant="secondary" size={s} icon="SunIcon" title={`Size ${s}`} />
@@ -96,7 +96,7 @@ export const Showcase: Story = {
           С текстом (iconPosition) и в составе ButtonGroup
         </Text>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           <IconButton variant="primary" size="sm" icon="PlusIcon" iconPosition="start">
             Создать
           </IconButton>

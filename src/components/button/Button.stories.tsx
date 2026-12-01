@@ -70,7 +70,7 @@ export const Showcase: Story = {
           Базовые варианты / Статусы / Disabled / Loading
         </Text>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           {BASE_VARIANTS.map(v => (
             <Button key={v} variant={v}>
               {v}
@@ -78,7 +78,7 @@ export const Showcase: Story = {
           ))}
         </Flex>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           {INTENT_VARIANTS.map(v => (
             <Button key={v} variant={v}>
               {v}
@@ -86,7 +86,7 @@ export const Showcase: Story = {
           ))}
         </Flex>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           {BASE_VARIANTS.map(v => (
             <Button key={v} variant={v} disabled>
               {v}
@@ -94,7 +94,7 @@ export const Showcase: Story = {
           ))}
         </Flex>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           <Button variant="primary" loading>
             Сохранить
           </Button>
@@ -110,7 +110,7 @@ export const Showcase: Story = {
           Размеры (sm → xl) и иконки
         </Text>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           {SIZES.map(s => (
             <Button key={s} size={s} startIcon={<AddIcon />}>
               Size {s}
@@ -118,7 +118,7 @@ export const Showcase: Story = {
           ))}
         </Flex>
 
-        <Flex align="center" wrap>
+        <Flex align="center" justify="center" wrap>
           <Button variant="secondary" startIcon={<EditIcon />}>
             Изменить
           </Button>
@@ -137,7 +137,7 @@ export const Showcase: Story = {
           Текстовые ссылки (variant=&quot;link&quot;) и группы кнопок
         </Text>
 
-        <Flex align="center" gap={4} wrap>
+        <Flex align="center" justify="center" gap={4} wrap>
           <Text variant="paragraph">
             Не нашли нужный предмет?{' '}
             <Button variant="link" size="md">

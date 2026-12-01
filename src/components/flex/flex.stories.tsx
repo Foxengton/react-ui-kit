@@ -32,7 +32,8 @@ const meta: Meta<typeof Flex> = {
   },
   args: {
     direction: 'row',
-    align: 'center-between',
+    align: 'center',
+    justify: 'between',
     gap: 2,
     wrap: false,
     fullWidth: true,
@@ -66,8 +67,8 @@ export const Showcase: Story = {
           Шапка с действиями (align=&quot;center-between&quot;)
         </Text>
 
-        <Flex align="center-between" className="bg-theme-raised rounded-sm border p-2">
-          <Flex align="center">
+        <Flex align="center" justify="between" className="bg-theme-raised rounded-sm border p-2">
+          <Flex align="center" justify="center">
             <Text variant="h5">Заголовок секции</Text>
             <Badge size="sm" intent="accent">
               Active

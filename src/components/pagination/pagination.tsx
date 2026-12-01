@@ -59,7 +59,7 @@ export const Pagination = ({ currentPage = 1, totalPages, onPageChange, siblings
   if (totalPages <= 1) return null;
 
   return (
-    <Flex as="nav" align="center" gap={1} aria-label="Пагинация" className={styles.base({ className })} {...props}>
+    <Flex as="nav" align="center" justify="center" gap={1} aria-label="Пагинация" className={styles.base({ className })} {...props}>
       <IconButton
         icon="ChevronLeftIcon"
         variant="secondary"

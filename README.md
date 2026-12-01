@@ -111,7 +111,7 @@ export function UsersTable({ users }: { users: User[] }) {
         <TableRow key={user.id}>
           <TableCell>{user.name}</TableCell>
           <TableCell>{user.role}</TableCell>
-          <TableCell align="center">
+          <TableCell align="center" justify="center">
             <Badge intent={user.active ? 'success' : 'muted'}>{user.active ? 'Активен' : 'Отключен'}</Badge>
           </TableCell>
           <TableCell align="end">

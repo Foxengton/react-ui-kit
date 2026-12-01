@@ -44,7 +44,7 @@ export const Playground: Story = {
         <Dialog {...args} isOpen={open} onClose={() => setOpen(false)}>
           <DialogHeader>Параметры ордера</DialogHeader>
           <DialogContent>
-            <Flex direction="col" gap={3}>
+            <Flex direction="col" gap={2}>
               <InputField label="Название предмета" required placeholder="Например: Tritanium" />
               <InputNumberField label="Количество" defaultValue="50000" className="font-mono" />
             </Flex>
@@ -77,7 +77,7 @@ export const Showcase: Story = {
             Сценарии: Подтверждение действия (DialogBuilder) и размеры
           </Text>
 
-          <Flex align="center" wrap>
+          <Flex align="center" justify="center" wrap>
             <Button variant="primary" size="sm" onClick={() => setConfirmOpen(true)}>
               Удалить запись (xs + DialogBuilder)
             </Button>

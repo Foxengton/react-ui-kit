@@ -190,9 +190,9 @@ export const Showcase: Story = {
             Сравнение состояний: Развёрнутый vs Свёрнутый
           </Text>
 
-          <Flex align="start-stretch" gap={4} className="h-64">
+          <Flex align="stretch" gap={4} className="h-64">
             <div className="overflow-hidden rounded-sm border">
-              <Sidebar collapsed={false}>
+              <Sidebar className="h-130" collapsed={false}>
                 <SidebarHeader>
                   <Text variant="h5" intent="accent">
                     Expanded
@@ -203,7 +203,7 @@ export const Showcase: Story = {
             </div>
 
             <div className="overflow-hidden rounded-sm border">
-              <Sidebar collapsed>
+              <Sidebar className="h-130" collapsed>
                 <SidebarHeader>
                   <IconButton icon="ChevronRightIcon" size="sm" />
                 </SidebarHeader>

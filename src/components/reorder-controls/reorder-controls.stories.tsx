@@ -60,9 +60,15 @@ export const Showcase: Story = {
           <Grid cols={2}>
             <Flex direction="col" gap={2}>
               <Text variant="caption">Вертикальный список:</Text>
-              <Flex direction="col" gap={1.5}>
+              <Flex direction="col" gap={1}>
                 {items.map((item, idx) => (
-                  <Flex key={item} align="center-between" gap={2} className="border-theme-base bg-theme-sunken rounded-md border px-2.5 py-1.5">
+                  <Flex
+                    key={item}
+                    align="center"
+                    justify="between"
+                    gap={2}
+                    className="border-theme-base bg-theme-sunken rounded-md border px-2.5 py-1.5"
+                  >
                     <Text variant="body2" truncate>
                       {item}
                     </Text>
@@ -76,7 +82,7 @@ export const Showcase: Story = {
               <Text variant="caption">Горизонтальные элементы (вкладки):</Text>
               <Flex gap={2} wrap>
                 {tabs.map((tab, idx) => (
-                  <Flex key={tab} align="center" gap={1.5} className="border-theme-base bg-theme-sunken rounded-md border py-1 pr-1 pl-2.5">
+                  <Flex key={tab} align="center" gap={1} className="border-theme-base bg-theme-sunken rounded-md border py-1 pr-1 pl-2.5">
                     <Text variant="body2">{tab}</Text>
                     <ReorderControls
                       orientation="horizontal"
@@ -109,7 +115,7 @@ export const Showcase: Story = {
               ))}
             </Flex>
 
-            <Flex align="center-between" className="border-theme-base bg-theme-sunken rounded-md border px-2.5 py-1.5">
+            <Flex align="center" justify="between" className="border-theme-base bg-theme-sunken rounded-md border px-2.5 py-1.5">
               <Text variant="body2" intent="muted">
                 Режим чтения (disabled)
               </Text>

@@ -7,12 +7,12 @@ import { gridItemStyles, GridItemVariants, gridStyles, GridVariants } from './gr
 
 export type GridProps<TAs extends ElementType = 'div'> = PolymorphicProps<TAs, GridVariants>;
 
-export const Grid = <TAs extends ElementType = 'div'>({ children, cols = 1, align, gap, as, className, ...props }: GridProps<TAs>) => {
+export const Grid = <TAs extends ElementType = 'div'>({ children, cols = 1, align, justify, gap, as, className, ...props }: GridProps<TAs>) => {
   const Component = as || 'div';
   const colsClass = cols === 'custom' ? '' : resolveResponsiveClasses(cols, COLS_CLASSES, 1);
 
   return (
-    <Component className={gridStyles({ gap, align, className: [colsClass, className] })} {...props}>
+    <Component className={gridStyles({ gap, align, justify, className: [colsClass, className] })} {...props}>
       {children}
     </Component>
   );

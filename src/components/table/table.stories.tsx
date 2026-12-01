@@ -86,7 +86,7 @@ export const Playground: Story = {
         <Fragment key={row.id}>
           <TableRow depth={100}>
             <TableCell className="font-medium">{row.item}</TableCell>
-            <TableCell>
+            <TableCell align="center">
               <Badge size="sm">{row.region}</Badge>
             </TableCell>
             <TableCell align="end" mono>
@@ -143,7 +143,7 @@ export const Showcase: Story = {
             <Fragment key={row.id}>
               <TableRow depth={100}>
                 <TableCell className="font-medium">{row.item}</TableCell>
-                <TableCell>
+                <TableCell align="center">
                   <Badge size="sm">{row.region}</Badge>
                 </TableCell>
                 <TableCell align="end" mono>

@@ -3,7 +3,7 @@ import { Text } from '../text';
 import './cat-spinner.css';
 import { loadingOverlayStyles, spinnerStyles, type LoadingOverlayVariants, type SpinnerVariants } from './spinner.variants';
 
-export type SpinnerVariant = 'fox' | 'cat' | 'ring';
+export type SpinnerVariant = 'cat' | 'ring';
 
 export type SpinnerProps = SpinnerVariants & {
   variant?: SpinnerVariant;
@@ -13,7 +13,7 @@ export type SpinnerProps = SpinnerVariants & {
 
 const SPINNER_LABEL = 'Загрузка...';
 
-export function Spinner({ variant = 'cat', size = 'md', label = SPINNER_LABEL, className }: SpinnerProps) {
+export function Spinner({ variant = 'ring', size = 'md', label = SPINNER_LABEL, className }: SpinnerProps) {
   const styles = spinnerStyles({ size });
 
   return (

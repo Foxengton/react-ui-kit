@@ -47,7 +47,7 @@ export const Playground: Story = {
         <Drawer {...args} open={open} onClose={() => setOpen(false)}>
           <DrawerHeader title="Редактирование записи" />
           <DrawerBody>
-            <Flex direction="col" gap={3}>
+            <Flex direction="col" gap={2}>
               <InputField label="Наименование" required defaultValue="Tritanium" />
               <TextareaField label="Заметка" rows={4} placeholder="Дополнительные параметры..." />
             </Flex>
@@ -80,7 +80,7 @@ export const Showcase: Story = {
             Стороны появления (anchor: right / left / top / bottom)
           </Text>
 
-          <Flex align="center" wrap>
+          <Flex align="center" justify="center" wrap>
             {ANCHORS.map(anchor => (
               <Button key={anchor} variant="secondary" size="sm" onClick={() => setActiveAnchor(anchor)}>
                 Anchor: {anchor}
