@@ -11,6 +11,7 @@ export const sidebarStyles = tv({
     item: [
       'group flex h-8 w-full cursor-pointer items-center gap-2 rounded-sm px-2 text-sm font-medium transition-colors',
       'text-theme-primary interactive-shade',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
     ],
     itemIcon: 'size-4 shrink-0 text-theme-muted transition-colors group-hover:text-theme-primary',
     itemLabel: 'min-w-0 flex-1 truncate whitespace-nowrap',

@@ -10,6 +10,7 @@ export const menuStyles = tv({
     item: [
       'group flex w-full cursor-pointer items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm transition-colors outline-none',
       'interactive-shade data-focus:bg-shade-hover',
+      'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-theme-accent',
       'data-disabled:pointer-events-none data-disabled:opacity-50',
     ],
     itemIcon: 'flex size-4 shrink-0 items-center justify-center text-theme-muted group-data-focus:text-current',

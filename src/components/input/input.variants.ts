@@ -7,6 +7,7 @@ export const inputStyles = tv({
     wrapper: [
       'flex w-full items-center gap-1.5 rounded-sm border transition-colors',
       'focus-within:border-theme-accent',
+      'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-theme-accent',
       'has-disabled:pointer-events-none has-disabled:opacity-50',
     ],
     input: [

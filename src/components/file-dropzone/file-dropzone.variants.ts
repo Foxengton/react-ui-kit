@@ -6,6 +6,7 @@ export const fileDropzoneStyles = tv({
       'group relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-dashed p-6 text-center transition-colors',
       'border-theme-base hover:border-theme-accent',
       'focus-within:border-theme-accent',
+      'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-theme-accent',
     ],
     icon: 'size-8 text-theme-accent transition-transform group-hover:scale-105',
     title: 'text-sm font-medium text-theme-primary',

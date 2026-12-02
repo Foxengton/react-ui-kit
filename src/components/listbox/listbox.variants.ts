@@ -8,6 +8,7 @@ export const listboxStyles = tv({
       'group relative flex w-full cursor-pointer items-center justify-between gap-2 border text-left text-theme-primary outline-none transition-colors',
       'not-data-open:rounded-sm data-open:rounded-t-sm data-open:border-theme-accent',
       'focus-visible:border-theme-accent',
+      'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
       'interactive-shade',
       'data-disabled:pointer-events-none data-disabled:opacity-50',
     ],
@@ -22,6 +23,7 @@ export const listboxStyles = tv({
     option: [
       'group flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1 text-sm transition-colors',
       'data-focus:interactive-shade data-selected:bg-theme-accent/15 data-selected:font-medium data-selected:text-theme-primary',
+      'data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-theme-accent',
       'data-disabled:pointer-events-none data-disabled:opacity-50',
     ],
     optionText: 'min-w-0 flex-1',

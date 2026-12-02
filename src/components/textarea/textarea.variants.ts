@@ -5,6 +5,7 @@ export const textareaStyles = tv({
     'w-full rounded-sm border text-theme-primary transition-colors outline-none focus:ring-0',
     'placeholder:text-theme-muted placeholder:italic',
     'focus:border-theme-accent',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
   variants: {
