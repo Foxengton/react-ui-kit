@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, fireEvent, userEvent, within } from 'storybook/test';
 
 import { Card } from '../card';
 import { Flex } from '../flex';
@@ -158,4 +160,61 @@ export const Showcase: Story = {
       </Card>
     </Flex>
   ),
+};
+
+// 3. Защита неактивных кнопок-ссылок: нативный `<a>` не поддерживает `disabled`, поэтому клик по
+// `disabled`-ссылке (`as="a"` / `as="link"`) не должен вызывать пользовательский `onClick` и переход
+// по `href`, тогда как активная ссылка продолжает работать как обычно.
+export const DisabledLinkGuard: Story = {
+  render: () => {
+    const [disabledClicks, setDisabledClicks] = useState(0);
+    const [enabledClicks, setEnabledClicks] = useState(0);
+
+    return (
+      <Flex direction="col" gap={2} align="center">
+        <Button as="a" href="#target" disabled onClick={() => setDisabledClicks(prev => prev + 1)}>
+          Недоступный якорь
+        </Button>
+        <Button as="link" href="#target" disabled onClick={() => setDisabledClicks(prev => prev + 1)}>
+          Недоступный Link
+        </Button>
+        <Button
+          as="a"
+          href="#target"
+          onClick={event => {
+            event.preventDefault();
+            setEnabledClicks(prev => prev + 1);
+          }}
+        >
+          Активный якорь
+        </Button>
+        <Text data-testid="disabled-clicks">{disabledClicks}</Text>
+        <Text data-testid="enabled-clicks">{enabledClicks}</Text>
+      </Flex>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+
+    // Неактивные ссылки помечены aria-disabled, а клик по ним перехватывается (preventDefault +
+    // stopPropagation) даже несмотря на pointer-events-none — вызывать onClick нельзя.
+    const disabledLinks = await canvas.findAllByRole('link', { name: /Недоступный/ });
+    for (const link of disabledLinks) {
+      await expect(link).toHaveAttribute('aria-disabled', 'true');
+      fireEvent.click(link);
+    }
+
+    // Активная ссылка по-прежнему вызывает пользовательский onClick.
+    const enabledLinks = await canvas.findAllByRole('link', { name: 'Активный якорь' });
+    for (const link of enabledLinks) {
+      await userEvent.click(link);
+    }
+
+    for (const counter of canvas.getAllByTestId('disabled-clicks')) {
+      await expect(counter).toHaveTextContent('0');
+    }
+    for (const counter of canvas.getAllByTestId('enabled-clicks')) {
+      await expect(counter).toHaveTextContent('1');
+    }
+  },
 };

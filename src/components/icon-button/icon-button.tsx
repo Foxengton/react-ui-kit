@@ -2,10 +2,9 @@
 
 import { type ReactElement, useContext } from 'react';
 
+import { DistributiveOmit } from '../../utils/distributive-omit';
 import { Button, ButtonGroupContext, type ButtonProps, type ButtonVariants } from '../button';
 import { Icon, type IconName, iconStyles, type IconVariants } from '../icon';
-
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 const buttonToIconSizeMap: Record<NonNullable<ButtonVariants['size']>, NonNullable<IconVariants['size']>> = {
   sm: 'sm', // 16px

@@ -1,10 +1,19 @@
-import { ComponentType } from 'react';
+import { ComponentType, Ref } from 'react';
+
+import { DistributiveOmit } from '../../utils/distributive-omit';
 
 import { FieldBuilder, FieldBuilderProps } from './field-presets';
 
-export type FieldControlProps<TProps> = Omit<FieldBuilderProps, 'children' | 'onChange' | 'value'> & Omit<TProps, 'variant' | 'invalid'>;
+export type FieldControlProps<TProps> = Omit<FieldBuilderProps, 'children' | 'onChange' | 'value'> &
+  DistributiveOmit<TProps, 'variant' | 'invalid'> & {
+    /** Ref на DOM-элемент оборачиваемого контрола (React 19: передаётся как обычный проп, без forwardRef). */
+    ref?: Ref<unknown>;
+  };
 
 export function withField<TProps extends object>(Control: ComponentType<TProps>, defaultLayout?: FieldBuilderProps['layout']) {
+  // React 19: ref — обычный проп. Расширяем тип контрола, т.к. TProps может не содержать ref.
+  const ControlWithRef = Control as ComponentType<TProps & { ref?: Ref<unknown> }>;
+
   const WrappedField = ({
     label,
     description,
@@ -15,6 +24,7 @@ export function withField<TProps extends object>(Control: ComponentType<TProps>,
     disabled,
     variant,
     className,
+    ref,
     ...restProps
   }: FieldControlProps<TProps>) => {
     const isRequired = Boolean(required);
@@ -38,7 +48,7 @@ export function withField<TProps extends object>(Control: ComponentType<TProps>,
         disabled={disabled}
         className={className}
       >
-        <Control {...controlProps} />
+        <ControlWithRef {...controlProps} ref={ref} />
       </FieldBuilder>
     );
   };

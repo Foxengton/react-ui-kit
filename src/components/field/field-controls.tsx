@@ -1,3 +1,4 @@
+import { DistributiveOmit } from '../../utils/distributive-omit';
 import { Checkbox } from '../checkbox';
 import { Combobox, ComboboxProps } from '../combobox';
 import { Counter } from '../counter';
@@ -10,7 +11,7 @@ import { Textarea } from '../textarea';
 import { FieldBuilder, FieldBuilderProps } from './field-presets';
 import { withField } from './with-field';
 
-export type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
+export type { DistributiveOmit };
 
 type BaseWrapperProps = Omit<FieldBuilderProps, 'children' | 'onChange' | 'value'>;
 

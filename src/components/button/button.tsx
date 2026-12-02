@@ -46,6 +46,24 @@ function stripAsProp<T extends { as?: unknown }>({ as: _as, ...rest }: T): Omit<
   return rest;
 }
 
+/**
+ * Оборачивает пользовательский `onClick` ссылки-кнопки: при `isDisabled` нативный тег `a` не поддерживает `disabled`,
+ * поэтому блокируем переход по `href` и вызов пользовательского обработчика через `preventDefault` / `stopPropagation`.
+ */
+function createGuardedLinkClick(
+  onClick: React.MouseEventHandler<HTMLAnchorElement> | undefined,
+  isDisabled: boolean,
+): React.MouseEventHandler<HTMLAnchorElement> {
+  return event => {
+    if (isDisabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    onClick?.(event);
+  };
+}
+
 export function Button({
   variant,
   size,
@@ -90,10 +108,11 @@ export function Button({
 
   // Сужение по дискриминанту `as`: `rest` сохраняет проп `as`, поэтому TypeScript сам выводит конкретный тип без приведения.
   if (rest.as === 'link') {
-    const { href, ...linkProps } = stripAsProp(rest);
+    const { href, onClick, ...linkProps } = stripAsProp(rest);
     return (
       <Link
         href={href}
+        onClick={createGuardedLinkClick(onClick, isDisabled)}
         aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}
         tabIndex={isDisabled ? -1 : undefined}
@@ -106,10 +125,11 @@ export function Button({
   }
 
   if (rest.as === 'a') {
-    const { href, ...anchorProps } = stripAsProp(rest);
+    const { href, onClick, ...anchorProps } = stripAsProp(rest);
     return (
       <a
         href={href}
+        onClick={createGuardedLinkClick(onClick, isDisabled)}
         aria-disabled={isDisabled || undefined}
         aria-busy={loading || undefined}
         tabIndex={isDisabled ? -1 : undefined}

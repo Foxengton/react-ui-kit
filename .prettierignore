@@ -14,6 +14,7 @@ storybook-static
 .cache
 .eslintcache
 coverage
+CHANGELOG.md
 
 # Автогенерируемые и системные файлы
 next-env.d.ts
