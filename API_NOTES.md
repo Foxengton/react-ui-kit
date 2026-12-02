@@ -38,6 +38,7 @@
 - **`ButtonGroup`:** автоматически передает `size` и `variant` во вложенные `Button` и `IconButton` через `ButtonGroupContext`.
 - **`Menu`:** компонент `MenuLabel` **обязан находиться строго внутри `MenuSection`** — использование `MenuLabel` напрямую внутри `MenuList` вызывает runtime-ошибку Headless UI.
 - **`Accordion`:** принимает все стандартные пропсы `div` (включая `className`). Дополнительные кнопки и бейджи размещай в `AccordionHeader` на одном уровне с `AccordionButton`, а не внутрь самой кнопки.
+- **`Badge`:** цветовая схема задаётся только семантическим `intent` (`"none" | "muted" | "accent" | "info" | "success" | "warning" | "danger"`). Сырые палитры Tailwind и prop `color` (вместе с типом `TailwindColorVariant`) удалены из публичного API.
 
 ### 5. Семантические токены темы (Tailwind v4 `@theme inline`)
 

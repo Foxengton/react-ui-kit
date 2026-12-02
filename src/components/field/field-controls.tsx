@@ -10,7 +10,7 @@ import { Textarea } from '../textarea';
 import { FieldBuilder, FieldBuilderProps } from './field-presets';
 import { withField } from './with-field';
 
-export type DistributiveOmit<T, K extends PropertyKey> = T extends any ? Omit<T, K> : never;
+export type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 type BaseWrapperProps = Omit<FieldBuilderProps, 'children' | 'onChange' | 'value'>;
 

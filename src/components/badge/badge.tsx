@@ -6,21 +6,16 @@ export type BadgeProps = {
   children: React.ReactNode;
   icon?: React.ReactNode;
   intent?: BadgeVariants['intent'];
-  color?: BadgeVariants['color'];
   size?: BadgeVariants['size'];
   className?: string;
 } & Omit<React.HTMLAttributes<HTMLSpanElement>, 'color'>;
 
-export const Badge = ({ children, icon, intent = 'info', color, size, className, onClick, ...props }: BadgeProps) => {
-  // Если передан произвольный color — отключаем intent; иначе используем intent или дефолтный 'info'
-  const resolvedIntent = color ? undefined : (intent ?? 'info');
-
+export const Badge = ({ children, icon, intent = 'info', size, className, onClick, ...props }: BadgeProps) => {
   return (
     <span
       onClick={onClick}
       className={badgeStyles({
-        intent: resolvedIntent,
-        color,
+        intent,
         size,
         isClickable: Boolean(onClick),
         className,

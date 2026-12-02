@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import type { SurfaceIntent } from '../../lib/intent.variants';
-import type { TailwindColorVariant } from '../../utils';
 import { Card } from '../card';
 import { Flex } from '../flex';
 import { Grid } from '../grid';
@@ -11,37 +10,12 @@ import { Text } from '../text';
 import { Badge } from './badge';
 
 const INTENTS: SurfaceIntent[] = ['none', 'muted', 'accent', 'info', 'success', 'warning', 'danger'];
-const PALETTE_COLORS: TailwindColorVariant[] = [
-  'red',
-  'orange',
-  'amber',
-  'yellow',
-  'lime',
-  'green',
-  'emerald',
-  'teal',
-  'cyan',
-  'sky',
-  'blue',
-  'indigo',
-  'violet',
-  'purple',
-  'fuchsia',
-  'pink',
-  'rose',
-  'slate',
-  'gray',
-  'zinc',
-  'neutral',
-  'stone',
-];
 
 const meta: Meta<typeof Badge> = {
   title: 'Primitives/Badge',
   component: Badge,
   argTypes: {
     intent: { control: 'select', options: INTENTS },
-    color: { control: 'select', options: [undefined, ...PALETTE_COLORS] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     icon: { control: false },
   },
@@ -96,20 +70,6 @@ export const Showcase: Story = {
           <Badge size="md" intent="info" onClick={() => {}}>
             Кликабельный фильтр
           </Badge>
-        </Grid>
-      </Card>
-
-      {/* Блок 3: Вся палитра Tailwind (для кастомных игровых тегов) */}
-      <Card>
-        <Text variant="caption" className="font-semibold uppercase">
-          Произвольные цвета палитры (prop: color)
-        </Text>
-        <Grid cols={4}>
-          {PALETTE_COLORS.map(color => (
-            <Badge key={color} color={color}>
-              {color}
-            </Badge>
-          ))}
         </Grid>
       </Card>
     </Flex>

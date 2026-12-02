@@ -253,7 +253,7 @@ export function ProfileForm() {
 | **`/text`**             | `Text`                                                                                                                                                                           |
 | **`/textarea`**         | `Textarea`                                                                                                                                                                       |
 | **`/tooltip`**          | `Tooltip`                                                                                                                                                                        |
-| **`/utils`**            | `AllowedComponents`, `PropsOf`, `TailwindColorVariant`                                                                                                                           |
+| **`/utils`**            | `AllowedComponents`, `PropsOf`                                                                                                                                                   |
 
 ---
 
