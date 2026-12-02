@@ -1,3 +1,9 @@
+## [2.0.2](https://github.com/Foxengton/react-ui-kit/compare/v2.0.1...v2.0.2) (2026-12-02)
+
+### Bug Fixes
+
+* Уязвимость и нарушение UX при неактивном состоянии кнопок-ссылок ([2bcdf32](https://github.com/Foxengton/react-ui-kit/commit/2bcdf32f582daea66cd59721390321be31c9e70d))
+
 ## [2.0.1](https://github.com/Foxengton/react-ui-kit/compare/v2.0.0...v2.0.1) (2026-12-02)
 
 ### Bug Fixes
