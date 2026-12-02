@@ -1,3 +1,9 @@
+## [2.0.1](https://github.com/Foxengton/react-ui-kit/compare/v2.0.0...v2.0.1) (2026-12-02)
+
+### Bug Fixes
+
+* Устранение мутации пропсов в HOC withField ([51da92f](https://github.com/Foxengton/react-ui-kit/commit/51da92f59b8b9b71238b8e8f1b91f26ed27b827e))
+
 # [2.0.0](https://github.com/Foxengton/react-ui-kit/compare/v1.1.0...v2.0.0) (2026-12-01)
 
 ### Features
