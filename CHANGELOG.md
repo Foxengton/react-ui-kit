@@ -1,3 +1,11 @@
+## [2.0.3](https://github.com/Foxengton/react-ui-kit/compare/v2.0.2...v2.0.3) (2026-12-02)
+
+### Bug Fixes
+
+* Runtime crash (TypeError: Cannot read properties of undefined) при асинхронной загрузке ([454cf15](https://github.com/Foxengton/react-ui-kit/commit/454cf15182306e2bd38fcf35696514acfb003327))
+* Нативный Omit в PolymorphicProps не является дистрибутивным ([d351d29](https://github.com/Foxengton/react-ui-kit/commit/d351d2923237d359da5f5fc0d06536b9da4693d8))
+* Некорректный парсинг путей для вложенных массивов полей с нотацией видов items[0].title ([b9d863c](https://github.com/Foxengton/react-ui-kit/commit/b9d863cffe13503f31db74e25b5b691dcda06fa2))
+
 ## [2.0.2](https://github.com/Foxengton/react-ui-kit/compare/v2.0.1...v2.0.2) (2026-12-02)
 
 ### Bug Fixes
