@@ -5,17 +5,21 @@ const isErrorRecord = (value: unknown): value is Record<string, unknown> => type
 
 /**
  * Безопасно извлекает список ВСЕХ сообщений об ошибках для конкретного поля формы.
- * Поддерживает вложенные пути (через точки) и режим criteriaMode: "all".
+ * Поддерживает вложенные пути (через точки и скобочную индексацию массивов) и режим criteriaMode: "all".
  *
  * @param errors — глобальный объект formState.errors из useForm
- * @param path — строковый путь к полю (например, "title" или "explorations.0.actions.0.effects.1.name")
+ * @param path — строковый путь к полю (например, "title", "explorations.0.actions.0.effects.1.name" или "items[0].title")
  */
 export const getFieldErrors = (errors: FieldErrors<Record<string, unknown>> | undefined, path: string): string[] => {
   if (!errors) return [];
 
+  // Нормализуем скобочную индексацию в точечную ("items[0].title" → "items.0.title"),
+  // иначе RHF-пути с индексами массивов не расщепляются и узел ошибки не находится
+  const segments = path.replace(/\[(\d+)\]/g, '.$1').split('.');
+
   // Извлекаем вложенный узел ошибки по строковому пути (аналог lodash.get) с проверкой на каждом шаге
   let node: unknown = errors;
-  for (const segment of path.split('.')) {
+  for (const segment of segments) {
     if (!isErrorRecord(node)) return [];
     node = node[segment];
   }
