@@ -17,7 +17,7 @@ export function FormCombobox<TFieldValues extends FieldValues, TOption>({
   name,
   valueKey,
   labelKey,
-  options,
+  options = [],
   displayValue,
   ...props
 }: FormComboboxProps<TFieldValues, TOption>) {
@@ -25,6 +25,9 @@ export function FormCombobox<TFieldValues extends FieldValues, TOption>({
     control,
     formState: { errors },
   } = useFormContext<TFieldValues>();
+
+  // Защита от `undefined`/`null` при асинхронной загрузке: дефолт `= []` покрывает только `undefined`, поэтому `?? []` нужен для `null`.
+  const resolvedOptions = options ?? [];
 
   const resolvedDisplayValue = displayValue ?? (labelKey ? (opt: TOption) => String(opt?.[labelKey] ?? '') : undefined);
 
@@ -36,7 +39,7 @@ export function FormCombobox<TFieldValues extends FieldValues, TOption>({
         const fieldErrors = getFieldErrors(errors, name);
 
         if (props.multiple) {
-          const selectedOptions = valueKey ? options.filter(opt => Array.isArray(value) && value.includes(opt[valueKey])) : value;
+          const selectedOptions = valueKey ? resolvedOptions.filter(opt => Array.isArray(value) && value.includes(opt[valueKey])) : value;
 
           const handleMultiChange = (next: TOption[]) => {
             if (valueKey) {
@@ -49,7 +52,7 @@ export function FormCombobox<TFieldValues extends FieldValues, TOption>({
           return (
             <ComboboxField
               {...props}
-              options={options}
+              options={resolvedOptions}
               value={selectedOptions}
               onChange={handleMultiChange}
               displayValue={resolvedDisplayValue}
@@ -58,7 +61,7 @@ export function FormCombobox<TFieldValues extends FieldValues, TOption>({
           );
         }
 
-        const selectedOption = valueKey ? options.find(opt => opt[valueKey] === value) : value;
+        const selectedOption = valueKey ? resolvedOptions.find(opt => opt[valueKey] === value) : value;
 
         const handleChange = (next: TOption | null) => {
           if (valueKey) {
@@ -71,7 +74,7 @@ export function FormCombobox<TFieldValues extends FieldValues, TOption>({
         return (
           <ComboboxField
             {...props}
-            options={options}
+            options={resolvedOptions}
             value={selectedOption}
             onChange={handleChange}
             displayValue={resolvedDisplayValue}
