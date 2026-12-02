@@ -17,13 +17,14 @@ export function withField<TProps extends object>(Control: ComponentType<TProps>,
     className,
     ...restProps
   }: FieldControlProps<TProps>) => {
-    const controlProps = { ...restProps } as Record<string, unknown>;
-
     const isRequired = Boolean(required);
+    const rawPlaceholder = (restProps as Record<string, unknown>).placeholder;
 
     // Дописываем * к placeholder только если он реально передан (у Input, Listbox и т.д.)
-    if (!label && isRequired && typeof controlProps.placeholder === 'string' && !controlProps.placeholder.endsWith('*'))
-      controlProps.placeholder = `${controlProps.placeholder}*`;
+    const shouldAppendAsterisk = !label && isRequired && typeof rawPlaceholder === 'string' && !rawPlaceholder.endsWith('*');
+
+    // Формируем новый объект пропсов, не мутируя исходные restProps
+    const controlProps = (shouldAppendAsterisk ? { ...restProps, placeholder: `${rawPlaceholder}*` } : restProps) as TProps;
 
     return (
       <FieldBuilder
@@ -37,7 +38,7 @@ export function withField<TProps extends object>(Control: ComponentType<TProps>,
         disabled={disabled}
         className={className}
       >
-        <Control {...(controlProps as TProps)} />
+        <Control {...controlProps} />
       </FieldBuilder>
     );
   };
