@@ -39,8 +39,14 @@ type ButtonAsAnchor = CommonProps & {
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink | ButtonAsAnchor;
 
+/**
+ * Отбрасывает служебный проп `as`, чтобы его литеральное значение не попало в DOM-атрибуты целевого тега (Link / a / button).
+ */
+function stripAsProp<T extends { as?: unknown }>({ as: _as, ...rest }: T): Omit<T, 'as'> {
+  return rest;
+}
+
 export function Button({
-  as = 'button',
   variant,
   size,
   startIcon,
@@ -50,15 +56,17 @@ export function Button({
   children,
   className = '',
   disabled = false,
-  ...props
+  ...rest
 }: ButtonProps) {
   const groupContext = useContext(ButtonGroupContext);
   const formContext = useFormContext();
 
-  const effectiveVariant = variant ?? groupContext?.variant;
-  const effectiveSize = size ?? groupContext?.size;
+  const as = rest.as ?? 'button';
   const isLinkType = as === 'link' || as === 'a';
   const isDisabled = disabled || loading || Boolean(formContext?.disabled);
+
+  const effectiveVariant = variant ?? groupContext?.variant;
+  const effectiveSize = size ?? groupContext?.size;
 
   const effectiveStartIcon = loading ? <Spinner variant="ring" size="xs" /> : startIcon;
   const effectiveChildren = loading && loadingText !== undefined ? loadingText : children;
@@ -80,8 +88,9 @@ export function Button({
     </>
   );
 
-  if (as === 'link') {
-    const { href, ...linkProps } = props as ButtonAsLink;
+  // Сужение по дискриминанту `as`: `rest` сохраняет проп `as`, поэтому TypeScript сам выводит конкретный тип без приведения.
+  if (rest.as === 'link') {
+    const { href, ...linkProps } = stripAsProp(rest);
     return (
       <Link
         href={href}
@@ -96,8 +105,8 @@ export function Button({
     );
   }
 
-  if (as === 'a') {
-    const { href, ...anchorProps } = props as ButtonAsAnchor;
+  if (rest.as === 'a') {
+    const { href, ...anchorProps } = stripAsProp(rest);
     return (
       <a
         href={href}
@@ -112,14 +121,10 @@ export function Button({
     );
   }
 
+  const { type, ...buttonProps } = stripAsProp(rest);
+
   return (
-    <button
-      type={(props as ButtonAsButton).type ?? 'button'}
-      disabled={isDisabled}
-      aria-busy={loading || undefined}
-      className={classes}
-      {...(props as ButtonAsButton)}
-    >
+    <button type={type ?? 'button'} disabled={isDisabled} aria-busy={loading || undefined} className={classes} {...buttonProps}>
       {content}
     </button>
   );
