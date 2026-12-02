@@ -1,6 +1,6 @@
 import React from 'react';
 
-type MockLinkProps = React.ComponentProps<'a'> & {
+type MockLinkProps = Omit<React.ComponentProps<'a'>, 'href'> & {
   href?: string | { pathname?: string };
   prefetch?: boolean;
   replace?: boolean;
@@ -9,7 +9,7 @@ type MockLinkProps = React.ComponentProps<'a'> & {
 };
 
 export default function Link({ href, children, prefetch, replace, scroll, shallow, ...props }: MockLinkProps) {
-  const resolvedHref = typeof href === 'string' ? href : (href as any)?.pathname || '#';
+  const resolvedHref = typeof href === 'string' ? href : href?.pathname || '#';
 
   return (
     <a href={resolvedHref} {...props}>

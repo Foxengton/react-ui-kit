@@ -6,8 +6,8 @@ import type { Preview } from '@storybook/react-vite';
 import { Flex } from '../src/components/flex';
 import { Grid } from '../src/components/grid';
 
-if (typeof window !== 'undefined' && typeof (window as any).process === 'undefined') {
-  (window as any).process = { env: {} };
+if (typeof window !== 'undefined' && typeof window.process === 'undefined') {
+  Object.assign(window, { process: { env: {} } });
 }
 
 const preview: Preview = {

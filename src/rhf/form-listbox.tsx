@@ -36,7 +36,32 @@ export function FormListbox<TFieldValues extends FieldValues, TOption>({
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
-        const selectedOption = valueKey ? (options as readonly TOption[])?.find(opt => opt[valueKey] === value) : value;
+        const fieldErrors = getFieldErrors(errors, name);
+
+        if (props.multiple) {
+          const selectedOptions = valueKey ? options.filter(opt => Array.isArray(value) && value.includes(opt[valueKey])) : value;
+
+          const handleMultiChange = (next: TOption[]) => {
+            if (valueKey) {
+              onChange(next.map(option => option[valueKey]));
+            } else {
+              onChange(next);
+            }
+          };
+
+          return (
+            <ListboxField
+              {...props}
+              options={options}
+              value={selectedOptions}
+              onChange={handleMultiChange}
+              displayValue={resolvedDisplayValue}
+              errors={fieldErrors}
+            />
+          );
+        }
+
+        const selectedOption = valueKey ? options.find(opt => opt[valueKey] === value) : value;
 
         const handleChange = (next: TOption | null) => {
           if (valueKey) {
@@ -48,12 +73,12 @@ export function FormListbox<TFieldValues extends FieldValues, TOption>({
 
         return (
           <ListboxField
-            {...(props as any)}
+            {...props}
             options={options}
             value={selectedOption}
             onChange={handleChange}
             displayValue={resolvedDisplayValue}
-            errors={getFieldErrors(errors, name)}
+            errors={fieldErrors}
           />
         );
       }}

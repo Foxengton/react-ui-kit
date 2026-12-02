@@ -27,6 +27,7 @@
 - **`Input` / `InputNumber` / `Textarea`:** помимо стандартного `onChange` поддерживают удобный коллбэк `onChangeValue` (возвращает сразу `string` или `number`).
 - **`Checkbox` и `Switch`:** коллбэк `onChange` возвращает сразу `boolean` (а не `ChangeEvent`).
 - **`Combobox`:** параметр `query` в коллбэке `filter={(option, query) => ...}` **уже приведен к нижнему регистру** (`toLowerCase()`) внутри компонента.
+- **`FormCombobox` / `FormListbox` (RHF-обёртки):** поддерживают `multiple`. При одиночном выборе в форму пишется одно значение, при `multiple` — массив; если задан `valueKey`, в форму сохраняются значения этого ключа выбранных опций, иначе — сами объекты опций. Пропсы `value`/`onChange` управляются `react-hook-form` и намеренно исключены из типа.
 - **`Icon` / `IconButton` / `SidebarItem`:** принимают строковые имена иконок из **Heroicons v2** (`IconName`); для частых действий есть готовые пресеты (`AddIconButton`, `EditIconButton`, `RemoveIconButton`).
 - **`Progress`:** принимает `value` (автоматически ограничивается в пределах `0..max`, по умолчанию `max = 100`), опциональные `label`, `showValue`, `formatValue` и цветовой `intent` (`"accent" | "success" | "warning" | "danger" | "info"`).
 
