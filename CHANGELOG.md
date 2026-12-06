@@ -1,3 +1,9 @@
+## [2.0.4](https://github.com/Foxengton/react-ui-kit/compare/v2.0.3...v2.0.4) (2026-12-06)
+
+### Bug Fixes
+
+* remove interactive ([9913383](https://github.com/Foxengton/react-ui-kit/commit/9913383cf82fef390d556cbf2944887e21d464ba))
+
 ## [2.0.3](https://github.com/Foxengton/react-ui-kit/compare/v2.0.2...v2.0.3) (2026-12-02)
 
 ### Bug Fixes
