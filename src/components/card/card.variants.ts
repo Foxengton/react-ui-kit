@@ -34,9 +34,15 @@ export const cardStyles = tv({
         base: 'border-intent-danger',
       },
     },
+    interactive: {
+      true: {
+        base: 'cursor-pointer interactive-shade hover:border-theme-accent',
+      },
+    },
   },
   defaultVariants: {
     variant: 'default',
+    interactive: false,
   },
 });
 

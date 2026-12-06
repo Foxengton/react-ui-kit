@@ -4,10 +4,7 @@ import { controlHeightMap } from '../../lib/control-size.variants';
 
 export const comboboxStyles = tv({
   slots: {
-    wrapper: [
-      'relative w-full',
-      'focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-theme-accent',
-    ],
+    wrapper: 'relative w-full',
     input: [
       'w-full truncate border text-theme-primary outline-none transition-colors focus:ring-0',
       'placeholder:text-theme-muted placeholder:italic',
@@ -28,7 +25,6 @@ export const comboboxStyles = tv({
     option: [
       'group flex cursor-pointer items-center justify-between gap-2 rounded-sm px-2 py-1 text-sm transition-colors',
       'data-focus:interactive-shade data-selected:bg-theme-accent/15 data-selected:font-medium data-selected:text-theme-primary',
-      'data-focus:outline-2 data-focus:-outline-offset-2 data-focus:outline-theme-accent',
       'data-disabled:pointer-events-none data-disabled:opacity-50',
     ],
     optionCheck: 'size-4 shrink-0 text-theme-accent opacity-0 transition-opacity group-data-selected:opacity-100',

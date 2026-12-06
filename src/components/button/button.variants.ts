@@ -6,7 +6,6 @@ export const buttonStyles = tv({
   base: [
     'inline-flex cursor-pointer items-center justify-center gap-1 rounded-sm border font-medium leading-tight transition-all',
     'hover:shadow-button',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme-accent',
     'active:shadow-button active:inset-shadow-button',
     'disabled:pointer-events-none',
     '[&_svg]:shrink-0',

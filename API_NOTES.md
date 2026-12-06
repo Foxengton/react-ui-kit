@@ -55,5 +55,3 @@
 - **Только границы (`border-*`):**
   - Тема: `border-theme-base`, `border-theme-accent`
   - Статусы: `border-intent-danger`, `border-intent-warning`, `border-intent-success`, `border-intent-info`
-- **Только обводка фокуса (`outline-*`):** `outline-theme-accent` — используй в `focus-visible:outline-*` для индикации клавиатурного фокуса (WCAG 2.1 Focus Visible)
-- **Индикация клавиатурного фокуса:** все интерактивные элементы имеют фокус-ринг `outline-theme-accent` (2px, offset 2px) на `focus-visible`. Составные контролы (`Input`, `Combobox`, `FileDropzone`) показывают ринг через `focus-within` на обёртке, а активные пункты списков (`Listbox`/`Combobox`-опции, `Menu`) — через `data-focus` (с внутренним `-outline-offset-2`)

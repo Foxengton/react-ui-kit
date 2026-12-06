@@ -11,11 +11,12 @@ export interface CardProps extends ComponentPropsWithoutRef<'section'>, CardVari
  * Root-контейнер карточки.
  * Наследует все стандартные пропсы \<section>, включая onClick, id, style.
  */
-export const Card = ({ children, className, variant = 'default', intent, ...props }: CardProps) => {
-  const styles = cardStyles({ variant, intent });
+export const Card = ({ children, className, variant = 'default', intent, interactive, onClick, ...props }: CardProps) => {
+  const isInteractive = interactive ?? Boolean(onClick);
+  const styles = cardStyles({ variant, intent, interactive: isInteractive });
 
   return (
-    <section className={styles.base({ className })} {...props}>
+    <section onClick={onClick} className={styles.base({ className })} {...props}>
       {children}
     </section>
   );
